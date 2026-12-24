@@ -97,6 +97,11 @@ val OpenDashThemeVariants = listOf(
         theme = "Desert cream / neutral adventure",
         colors = listOf(0xFF090A0A, 0xFF25282A, 0xFF686B66, 0xFFC8C4B0, 0xFFE6E2D0, 0xFFC7C4BA).map(::Color),
     ),
+    OpenDashThemeVariant(
+        name = "Bear 650 #249",
+        theme = "Azul, verde e branco (moto #249)",
+        colors = listOf(0xFF071014, 0xFF1A2A33, 0xFF8FA3AD, 0xFF3EA6FF, 0xFF2FBF71, 0xFFF7F5F0).map(::Color),
+    ),
 )
 
 object OpenDashThemeController {
