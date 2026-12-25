@@ -44,9 +44,9 @@ fun HomeScreen(
     val activeVehicleId by VehicleStore.activeVehicleId.collectAsState()
     val activeVehicle = vehicles.firstOrNull { it.id == activeVehicleId } ?: vehicles.first()
     val status = when (conn) {
-        ConnectionState.Connected -> Triple("Connected", "Streaming to Tripper Dash", Gold)
-        ConnectionState.Searching -> Triple("Searching…", "Looking for Tripper Dash", Warn)
-        ConnectionState.Offline   -> Triple("Offline", "Dash not detected", Offline)
+        ConnectionState.Connected -> Triple("Conectado", "Transmitindo para o painel", Gold)
+        ConnectionState.Searching -> Triple("Procurando…", "Buscando o Tripper Dash", Warn)
+        ConnectionState.Offline   -> Triple("Desconectado", "Painel não encontrado", Offline)
     }
     val (statusLabel, statusSub, statusDot) = status
 
@@ -87,7 +87,7 @@ fun HomeScreen(
                 Spacer(Modifier.width(18.dp))
 
                 Column(Modifier.weight(1f)) {
-                    Eyebrow("Compatible Tripper Dash")
+                    Eyebrow("Tripper Dash compatível")
 
                     Spacer(Modifier.height(7.dp))
 
@@ -120,20 +120,20 @@ fun HomeScreen(
 
         Spacer(Modifier.height(18.dp))
 
-        Eyebrow("OpenDash", Modifier.padding(bottom = 8.dp, start = 4.dp))
+        Eyebrow("Bear 650 · Two Four Nine", Modifier.padding(bottom = 8.dp, start = 4.dp))
         OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 6.dp) {
             OpenDashRow(
-                "Start navigation",
+                "Iniciar navegação",
                 icon = OpenDashIcons.Navi,
-                sub = "Pick a destination and send it to the dash",
+                sub = "Escolha o destino e mande pro painel",
                 trailingIcon = true,
                 onClick = { onNavigate("route") },
             )
             OpenDashDivider(Modifier.padding(horizontal = 4.dp))
             OpenDashRow(
-                if (conn == ConnectionState.Connected) "Dash view" else "Connect to dash",
+                if (conn == ConnectionState.Connected) "Painel ao vivo" else "Conectar ao painel",
                 icon = if (conn == ConnectionState.Connected) OpenDashIcons.Dash else OpenDashIcons.Wifi,
-                sub = if (conn == ConnectionState.Connected) "Open the live projection controls" else "Pair, authenticate, and start streaming",
+                sub = if (conn == ConnectionState.Connected) "Controles da projeção" else "Parear, autenticar e transmitir",
                 trailingIcon = true,
                 onClick = { onNavigate("dash") },
             )
@@ -141,12 +141,12 @@ fun HomeScreen(
 
         Spacer(Modifier.height(18.dp))
 
-        Eyebrow("Saved destinations", Modifier.padding(bottom = 6.dp, start = 4.dp))
+        Eyebrow("Destinos salvos", Modifier.padding(bottom = 6.dp, start = 4.dp))
 
         if (saved.isEmpty()) {
             OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 16.dp) {
                 Text(
-                    "No saved destinations yet. Share a place from Google Maps, then tap “Save this destination”.",
+                    "Nenhum destino salvo ainda. Compartilhe um lugar pelo Google Maps e toque em “Save this destination”.",
                     color = TextLo, fontSize = 13.sp,
                 )
             }
@@ -166,13 +166,13 @@ fun HomeScreen(
 
         Spacer(Modifier.height(18.dp))
 
-        Eyebrow("Rides", Modifier.padding(bottom = 6.dp, start = 4.dp))
+        Eyebrow("Rolês", Modifier.padding(bottom = 6.dp, start = 4.dp))
         OpenDashCard(modifier = Modifier.fillMaxWidth(), padding = 6.dp) {
             if (rides.isEmpty()) {
                 OpenDashRow(
-                    "No rides recorded yet",
+                    "Nenhum rolê gravado ainda",
                     icon = OpenDashIcons.History,
-                    sub = "Connected rides appear here automatically",
+                    sub = "Os rolês conectados aparecem aqui sozinhos",
                     trailingIcon = false,
                     onClick = {},
                 )
@@ -180,9 +180,9 @@ fun HomeScreen(
                 val totalKm = rides.sumOf { it.distanceKm }
                 val totalMinutes = rides.sumOf { it.durationSec } / 60
                 OpenDashRow(
-                    "${rides.size} rides · %.1f km".format(totalKm),
+                    "${rides.size} rolês · %.1f km".format(totalKm),
                     icon = OpenDashIcons.History,
-                    sub = "$totalMinutes min recorded · View full history",
+                    sub = "$totalMinutes min gravados · Ver histórico completo",
                     trailingIcon = true,
                     onClick = { onNavigate("rides") },
                 )

@@ -84,7 +84,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".mui3"
-            resValue("string", "app_name", "OpenDash")
+            resValue("string", "app_name", "Bear 249")
         }
         release {
             isMinifyEnabled = true

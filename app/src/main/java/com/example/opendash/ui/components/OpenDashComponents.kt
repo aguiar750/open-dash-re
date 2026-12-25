@@ -1,5 +1,6 @@
 package com.example.opendash.ui.components
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -35,17 +36,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.opendash.ui.theme.*
 
 // ---- Shape constants ----
-val CardShape    = RoundedCornerShape(20.dp)
+val CardShape    = RoundedCornerShape(24.dp)
 val BtnShape     = RoundedCornerShape(16.dp)
 val InputShape   = RoundedCornerShape(16.dp)
 val ChipShape    = CircleShape
@@ -444,23 +448,18 @@ fun ScreenHeader(
         }
         Box(Modifier.weight(1f)) {
             if (wordmark) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "OpenDash",
-                        color = MaterialTheme.colorScheme.onSurface, fontFamily = GeistMonoFamily,
-                        fontWeight = FontWeight.Bold, fontSize = 21.sp,
-                        letterSpacing = 0.14.sp,
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Box(Modifier.size(6.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+                Column {
+                    Bear249Wordmark(fontSize = 26.sp)
+                    Spacer(Modifier.height(6.dp))
+                    CheckerStrip(width = 96.dp, square = 6.dp)
                 }
             } else {
                 Column {
                     if (eyebrow != null) Eyebrow(eyebrow, Modifier.padding(bottom = 3.dp))
                     if (title != null) {
                         Text(
-                            title, color = MaterialTheme.colorScheme.onSurface, fontSize = 30.sp,
-                            fontWeight = FontWeight.Bold, fontFamily = GeistFamily,
+                            title, color = MaterialTheme.colorScheme.onSurface, fontSize = 32.sp,
+                            fontWeight = FontWeight.Bold, fontFamily = RaceFamily,
                             letterSpacing = 0.sp,
                         )
                     }
@@ -468,5 +467,64 @@ fun ScreenHeader(
             }
         }
         trailing?.invoke()
+    }
+}
+
+// ---- Marca Bear 249 ----
+// "BEAR" em fonte de corrida + placa creme com o número 249, como a lateral da moto.
+@Composable
+fun Bear249Wordmark(modifier: Modifier = Modifier, fontSize: TextUnit = 26.sp) {
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            "BEAR",
+            color = MaterialTheme.colorScheme.onSurface,
+            fontFamily = RaceFamily,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = fontSize,
+            letterSpacing = 1.5.sp,
+        )
+        Spacer(Modifier.width(8.dp))
+        Box(
+            modifier = Modifier
+                .clip(RoundedCornerShape(8.dp))
+                .background(Cream249)
+                .border(2.dp, Frame249, RoundedCornerShape(8.dp))
+                .padding(horizontal = 9.dp, vertical = 1.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                "249",
+                color = Checker249,
+                fontFamily = RaceFamily,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = fontSize * 0.82f,
+                letterSpacing = 0.5.sp,
+            )
+        }
+    }
+}
+
+// Faixa quadriculada (bandeira de corrida) da pintura Two Four Nine.
+@Composable
+fun CheckerStrip(
+    modifier: Modifier = Modifier,
+    width: Dp = 96.dp,
+    square: Dp = 6.dp,
+    rows: Int = 2,
+    light: Color = Cream249,
+    dark: Color = Checker249,
+) {
+    Canvas(modifier.size(width, square * rows)) {
+        val sq = square.toPx()
+        val cols = (size.width / sq).toInt().coerceAtLeast(1)
+        for (r in 0 until rows) {
+            for (c in 0 until cols) {
+                drawRect(
+                    color = if ((r + c) % 2 == 0) light else dark,
+                    topLeft = Offset(c * sq, r * sq),
+                    size = Size(sq, sq),
+                )
+            }
+        }
     }
 }

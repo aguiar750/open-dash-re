@@ -58,6 +58,11 @@ data class OpenDashThemeVariant(
 
 val OpenDashThemeVariants = listOf(
     OpenDashThemeVariant(
+        name = "Bear 650 #249",
+        theme = "Two Four Nine: creme, xadrez preto, quadro verde-água e banco azul",
+        colors = listOf(0xFF0A0E11, 0xFF18222A, 0xFF8A9BA6, 0xFF5B7C99, 0xFF3FE0C5, 0xFFF3EEE2).map(::Color),
+    ),
+    OpenDashThemeVariant(
         name = "Dynamic Wallpaper",
         theme = "Android wallpaper colours",
         colors = listOf(0xFF101014, 0xFF2A2630, 0xFF625B71, 0xFF6750A4, 0xFFD0BCFF, 0xFFE6E1E5).map(::Color),
@@ -97,17 +102,12 @@ val OpenDashThemeVariants = listOf(
         theme = "Desert cream / neutral adventure",
         colors = listOf(0xFF090A0A, 0xFF25282A, 0xFF686B66, 0xFFC8C4B0, 0xFFE6E2D0, 0xFFC7C4BA).map(::Color),
     ),
-    OpenDashThemeVariant(
-        name = "Bear 650 #249",
-        theme = "Azul, verde e branco (moto #249)",
-        colors = listOf(0xFF071014, 0xFF1A2A33, 0xFF8FA3AD, 0xFF3EA6FF, 0xFF2FBF71, 0xFFF7F5F0).map(::Color),
-    ),
 )
 
 object OpenDashThemeController {
     private const val PREFS = "appearance"
     private const val KEY_VARIANT = "theme_variant"
-    val defaultVariant = OpenDashThemeVariants.first { it.name == "Hanle Black" }
+    val defaultVariant = OpenDashThemeVariants.first { it.name == "Bear 650 #249" }
 
     private val _variant = MutableStateFlow(defaultVariant)
     val variant = _variant.asStateFlow()

@@ -216,7 +216,7 @@ fun SettingsScreen(
                     control = {
                         OpenDashBtn(
                             "Check",
-                            onClick = { updateMessage = "OpenDash ${BuildConfig.VERSION_NAME} is installed. Check GitHub Releases for newer builds." },
+                            onClick = { updateMessage = "Bear 249 ${BuildConfig.VERSION_NAME} is installed. Check GitHub Releases for newer builds." },
                             variant = BtnVariant.Secondary,
                             size = BtnSize.Sm,
                         )
@@ -228,7 +228,7 @@ fun SettingsScreen(
             SettingsGroup(padding = 6.dp) {
                 MoreRow(OpenDashIcons.Gear, "Settings", "Connection, ride, wallpaper, voice, units", onClick = { page = MorePage.SETTINGS })
                 SettingsDivider(Modifier.padding(horizontal = 6.dp))
-                MoreRow(OpenDashIcons.Dash, "About", "OpenDash v${BuildConfig.VERSION_NAME}", onClick = { page = MorePage.ABOUT })
+                MoreRow(OpenDashIcons.Dash, "About", "Bear 249 v${BuildConfig.VERSION_NAME}", onClick = { page = MorePage.ABOUT })
                 SettingsDivider(Modifier.padding(horizontal = 6.dp))
                 MoreRow(OpenDashIcons.Bell, "Help", "Connection and dash wallpaper guidance", onClick = { page = MorePage.HELP })
                 SettingsDivider(Modifier.padding(horizontal = 6.dp))
@@ -647,7 +647,7 @@ fun SettingsScreen(
         }
 
         Text(
-            "OpenDash v${BuildConfig.VERSION_NAME} · ${if (!auth.syncAvailable) "local only" else if (auth.isSignedIn) "sync on" else "sync off"}",
+            "Bear 249 v${BuildConfig.VERSION_NAME} · ${if (!auth.syncAvailable) "local only" else if (auth.isSignedIn) "sync on" else "sync off"}",
             color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp, fontFamily = GeistMonoFamily,
             modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp),
         )
@@ -723,7 +723,7 @@ private fun MoreRow(
 private fun MoreInformationPage(page: MorePage, onBack: () -> Unit) {
     val sections = when (page) {
         MorePage.ABOUT -> listOf(
-            "OpenDash v${BuildConfig.VERSION_NAME}" to "Open-source navigation, ride management, dash wallpapers, media cards, and call controls for compatible Tripper displays.",
+            "Bear 249 v${BuildConfig.VERSION_NAME}" to "Open-source navigation, ride management, dash wallpapers, media cards, and call controls for compatible Tripper displays.",
             "Privacy" to "OpenDash works locally by default. Dash credentials use encrypted preferences and wallpaper media stays in app-private storage.",
         )
         MorePage.HELP -> listOf(

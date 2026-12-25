@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icone Bear 249: placa creme com o numero 249, faixa quadriculada e
+     anel verde-agua (cor do quadro da pintura Two Four Nine). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- anel verde-agua -->
+    <path
+        android:pathData="M54,54m-31,0a31,31 0,1 1,62 0a31,31 0,1 1,-62 0"
+        android:strokeColor="#3FE0C5"
+        android:strokeWidth="3"
+        android:fillColor="#00000000" />
+    <!-- faixa quadriculada -->
+    <path
+        android:fillColor="#F3EEE2"
+        android:pathData="M36,30.0h6v6h-6zM48,30.0h6v6h-6zM60,30.0h6v6h-6zM42,36.0h6v6h-6zM54,36.0h6v6h-6zM66,36.0h6v6h-6z" />
+    <!-- placa de numero -->
+    <path
+        android:fillColor="#F3EEE2"
+        android:pathData="M37,42h34a4,4 0,0 1,4 4v20a4,4 0,0 1,-4 4h-34a4,4 0,0 1,-4 -4v-20a4,4 0,0 1,4 -4z" />
+    <!-- 2 -->
+    <path
+        android:pathData="M38.5,50.5C38.5,47.8 40.4,46.5 42.5,46.5C44.6,46.5 46.5,47.8 46.5,50.3C46.5,53.6 38.5,57.8 38.5,65.5L46.8,65.5"
+        android:strokeColor="#111418"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <!-- 4 -->
+    <path
+        android:pathData="M57.2,65.5L57.2,46.5L50.6,58.8L59.8,58.8"
+        android:strokeColor="#111418"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <!-- 9 -->
+    <path
+        android:pathData="M69.6,51C69.6,53.4 67.8,55.4 65.5,55.4C63.2,55.4 61.4,53.4 61.4,51C61.4,48.5 63.2,46.5 65.5,46.5C67.8,46.5 69.6,48.5 69.6,51L69.6,60.5C69.6,63.6 67.9,65.5 65.4,65.5C63.8,65.5 62.6,64.8 62,63.6"
+        android:strokeColor="#111418"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <!-- filete azul do banco sob a placa -->
+    <path
+        android:fillColor="#5B7C99"
+        android:pathData="M39,74h30a1.5,1.5 0,0 1,0 3h-30a1.5,1.5 0,0 1,0 -3z" />
+</vector>

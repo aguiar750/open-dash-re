@@ -53,11 +53,11 @@ sealed class Screen(val route: String) {
 private data class NavTab(val screen: Screen, val icon: ImageVector, val label: String)
 
 private val bottomTabs = listOf(
-    NavTab(Screen.Home,   OpenDashIcons.Home,    "Home"),
-    NavTab(Screen.Vehicles, OpenDashIcons.Motor, "Vehicles"),
-    NavTab(Screen.Expenses, OpenDashIcons.Chart, "Expenses"),
-    NavTab(Screen.Garage, OpenDashIcons.Wrench,  "Garage"),
-    NavTab(Screen.Settings, OpenDashIcons.Gear, "More"),
+    NavTab(Screen.Home,   OpenDashIcons.Home,    "Início"),
+    NavTab(Screen.Vehicles, OpenDashIcons.Motor, "Motos"),
+    NavTab(Screen.Expenses, OpenDashIcons.Chart, "Gastos"),
+    NavTab(Screen.Garage, OpenDashIcons.Wrench,  "Garagem"),
+    NavTab(Screen.Settings, OpenDashIcons.Gear, "Mais"),
 )
 
 private val bottomRoutes = bottomTabs.map { it.screen.route }

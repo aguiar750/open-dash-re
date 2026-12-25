@@ -27,6 +27,8 @@ import androidx.credentials.exceptions.GetCredentialException
 import com.example.opendash.BuildConfig
 import com.example.opendash.ui.components.CircularDash
 import com.example.opendash.ui.components.BtnShape
+import com.example.opendash.ui.components.Bear249Wordmark
+import com.example.opendash.ui.components.CheckerStrip
 import com.example.opendash.ui.theme.*
 import com.example.opendash.viewmodel.AuthViewModel
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
@@ -108,23 +110,14 @@ fun LoginScreen(
 
                 Spacer(Modifier.height(30.dp))
 
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "OpenDash",
-                        color = TextHi,
-                        fontFamily = GeistMonoFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 32.sp,
-                        letterSpacing = 0.16.sp,
-                    )
-                    Spacer(Modifier.width(9.dp))
-                    Box(Modifier.size(8.dp).clip(CircleShape).background(Gold))
-                }
+                Bear249Wordmark(fontSize = 36.sp)
+                Spacer(Modifier.height(10.dp))
+                CheckerStrip(width = 132.dp, square = 7.dp)
 
                 Spacer(Modifier.height(12.dp))
 
                 Text(
-                    "Your Himalayan's co-pilot.\nRoutes to the dash, eyes on the road.",
+                    "O copiloto da sua Bear 650.\nRota no painel, olho na estrada.",
                     color = TextMid,
                     fontSize = 14.sp,
                     lineHeight = 21.sp,

@@ -22,6 +22,14 @@ val GeistFamily = FontFamily(
     Font(googleFont = GoogleFont("Geist"), fontProvider = provider, weight = FontWeight.Bold),
 )
 
+// Fonte de corrida, condensada, para títulos e números (estilo placa de competição).
+val RaceFamily = FontFamily(
+    Font(googleFont = GoogleFont("Saira Semi Condensed"), fontProvider = provider, weight = FontWeight.Medium),
+    Font(googleFont = GoogleFont("Saira Semi Condensed"), fontProvider = provider, weight = FontWeight.SemiBold),
+    Font(googleFont = GoogleFont("Saira Semi Condensed"), fontProvider = provider, weight = FontWeight.Bold),
+    Font(googleFont = GoogleFont("Saira Semi Condensed"), fontProvider = provider, weight = FontWeight.ExtraBold),
+)
+
 val GeistMonoFamily = FontFamily(
     Font(googleFont = GoogleFont("Geist Mono"), fontProvider = provider, weight = FontWeight.Normal),
     Font(googleFont = GoogleFont("Geist Mono"), fontProvider = provider, weight = FontWeight.Medium),
@@ -31,33 +39,33 @@ val GeistMonoFamily = FontFamily(
 
 val Typography = Typography(
     displayLarge = TextStyle(
-        fontFamily = GeistMonoFamily,
+        fontFamily = RaceFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 44.sp,
         lineHeight = 48.sp,
     ),
     headlineLarge = TextStyle(
-        fontFamily = GeistFamily,
+        fontFamily = RaceFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 32.sp,
         lineHeight = 38.sp,
         letterSpacing = 0.sp,
     ),
     headlineMedium = TextStyle(
-        fontFamily = GeistFamily,
+        fontFamily = RaceFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 28.sp,
         lineHeight = 34.sp,
         letterSpacing = 0.sp,
     ),
     headlineSmall = TextStyle(
-        fontFamily = GeistFamily,
+        fontFamily = RaceFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 24.sp,
         lineHeight = 30.sp,
     ),
     titleLarge = TextStyle(
-        fontFamily = GeistFamily,
+        fontFamily = RaceFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 22.sp,
         lineHeight = 28.sp,
