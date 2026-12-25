@@ -13,11 +13,6 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Chave fixa de depuracao (atualiza por cima sem desinstalar)
-        run: |
-          mkdir -p ~/.android
-          cp bear249-debug.keystore ~/.android/debug.keystore
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
