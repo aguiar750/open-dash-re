@@ -7,10 +7,17 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.opendash.data.SyncRepository
+import com.example.opendash.media.MediaInfoProvider
 import com.example.opendash.ui.navigation.AppNavigation
 import com.example.opendash.ui.theme.OpenDashTheme
 import com.example.opendash.viewmodel.RouteViewModel
@@ -19,6 +26,10 @@ import com.google.firebase.auth.FirebaseAuth
 class MainActivity : ComponentActivity() {
     private val routeViewModel: RouteViewModel by viewModels()
     private var authListener: FirebaseAuth.AuthStateListener? = null
+
+    // Acesso a notificações: sem ele o app não lê a música tocando para mandar ao painel.
+    private var notificationAccess by mutableStateOf(true)
+    private var notificationPromptDismissed by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,9 +57,36 @@ class MainActivity : ComponentActivity() {
             OpenDashTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
                     AppNavigation(routeViewModel = routeViewModel)
+                    if (!notificationAccess && !notificationPromptDismissed) {
+                        AlertDialog(
+                            onDismissRequest = { notificationPromptDismissed = true },
+                            title = { Text("Mostrar a música no painel") },
+                            text = {
+                                Text(
+                                    "Para mandar o nome da música e trocar de faixa pelo joystick, " +
+                                        "o app precisa do acesso a notificações. Na próxima tela, ative o " +
+                                        getString(R.string.app_name) + " e volte."
+                                )
+                            },
+                            confirmButton = {
+                                TextButton(onClick = {
+                                    notificationPromptDismissed = true
+                                    runCatching { startActivity(MediaInfoProvider.accessSettingsIntent()) }
+                                }) { Text("Ativar") }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { notificationPromptDismissed = true }) { Text("Agora não") }
+                            },
+                        )
+                    }
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        notificationAccess = MediaInfoProvider.isAccessGranted(this)
     }
 
     override fun onNewIntent(intent: Intent) {

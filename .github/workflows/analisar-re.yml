@@ -1,0 +1,58 @@
+name: Analisar app Royal Enfield (musica)
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: "ID do arquivo no Google Drive (xapk do app Royal Enfield)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Baixar e descompilar (fora do repositorio)
+        env:
+          FILE_ID: ${{ inputs.file_id }}
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/re" && cd "$RUNNER_TEMP/re"
+          pip install -q gdown
+          gdown --id "$FILE_ID" -O re.xapk
+          mkdir x && cd x && unzip -q ../re.xapk && ls -la
+          BASE=$(ls *.apk | grep -v '^config\.' | head -1)
+          echo "BASE=$BASE"
+          cd ..
+          curl -sSL -o jadx.zip https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip
+          unzip -q jadx.zip -d jadx
+          jadx/bin/jadx --no-res -j 4 -d out "x/$BASE" || true
+          python3 -I "$GITHUB_WORKSPACE/.github/scripts/analisar_re.py" out/sources res
+      - name: Publicar trechos (parte 1)
+        run: |
+          cd "$RUNNER_TEMP/re/res"
+          for f in $(ls c*.txt | head -10); do
+            msg=$(python3 -c "import sys;t=open(sys.argv[1]).read();print(t.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))" "$f")
+            echo "::notice title=$f::$msg"
+          done
+      - name: Publicar trechos (parte 2)
+        run: |
+          cd "$RUNNER_TEMP/re/res"
+          for f in $(ls c*.txt | sed -n '11,20p'); do
+            msg=$(python3 -c "import sys;t=open(sys.argv[1]).read();print(t.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))" "$f")
+            echo "::notice title=$f::$msg"
+          done
+      - name: Publicar trechos (parte 3)
+        run: |
+          cd "$RUNNER_TEMP/re/res"
+          for f in $(ls c*.txt | sed -n '21,30p'); do
+            msg=$(python3 -c "import sys;t=open(sys.argv[1]).read();print(t.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))" "$f")
+            echo "::notice title=$f::$msg"
+          done
