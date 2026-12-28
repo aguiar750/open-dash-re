@@ -1,6 +1,9 @@
 package com.example.opendash
 
 import android.content.Intent
+import android.net.Uri
+import android.os.PowerManager
+import android.provider.Settings
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -30,6 +33,10 @@ class MainActivity : ComponentActivity() {
     // Acesso a notificações: sem ele o app não lê a música tocando para mandar ao painel.
     private var notificationAccess by mutableStateOf(true)
     private var notificationPromptDismissed by mutableStateOf(false)
+
+    // Economia de bateria: pede ao Android uma vez por abertura para deixar o app livre,
+    // assim o mapa continua indo para o painel com o celular fechado ou no bolso.
+    private var batteryAsked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,7 +82,10 @@ class MainActivity : ComponentActivity() {
                                 }) { Text("Ativar") }
                             },
                             dismissButton = {
-                                TextButton(onClick = { notificationPromptDismissed = true }) { Text("Agora não") }
+                                TextButton(onClick = {
+                                    notificationPromptDismissed = true
+                                    requestBatteryExemptionOnce()
+                                }) { Text("Agora não") }
                             },
                         )
                     }
@@ -87,6 +97,21 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         notificationAccess = MediaInfoProvider.isAccessGranted(this)
+        // Pergunta da bateria só depois que a das notificações foi resolvida.
+        if (notificationAccess || notificationPromptDismissed) requestBatteryExemptionOnce()
+    }
+
+    private fun requestBatteryExemptionOnce() {
+        if (batteryAsked) return
+        batteryAsked = true
+        val pm = getSystemService(PowerManager::class.java) ?: return
+        if (pm.isIgnoringBatteryOptimizations(packageName)) return
+        runCatching {
+            startActivity(
+                Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                    .setData(Uri.parse("package:$packageName")),
+            )
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
